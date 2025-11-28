@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - {{ order.order_id }} | Campus Activewear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="detail-header">
+        <div class="container">
+            <div class="nav-row">
+                <a href="/" class="back-link">← Back to Orders</a>
+                <div class="order-summary-bar">
+                    <span class="summary-item"><strong>Order #:</strong> {{ order.order_id }}</span>
+                    <span class="summary-separator">|</span>
+                    <span class="summary-item"><strong>Product:</strong> {{ order.product_name }}</span>
+                    <span class="summary-separator">|</span>
+                    <span class="summary-item"><strong>Quantity:</strong> {{ order.quantity }} pairs</span>
+                    <span class="summary-separator">|</span>
+                    <span class="summary-item"><strong>Delivery:</strong> {{ order.delivery_date }}</span>
+                    <span class="summary-separator">|</span>
+                    <span class="status-badge status-optimized">✓ Ready for Optimization</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BOM Analysis Section (Full Width, Top) -->
+    <section class="bom-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Raw Materials BOM Analysis</h2>
+                <button id="expand-bom" class="btn-icon">▼</button>
+            </div>
+
+            <div class="bom-table-wrapper" id="bom-content">
+                <table class="bom-table" id="bom-table">
+                    <thead>
+                        <tr>
+                            <th>Material Description</th>
+                            <th>Required Qty</th>
+                            <th>Available Stock</th>
+                            <th>On-Order (ETA)</th>
+                            <th>Closing Inventory</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bom-table-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div class="bom-summary" id="bom-summary">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routing & Gantt Section (Full Width, Below BOM) -->
+    <section class="routing-section">
+        <div class="container">
+            <h2>Production Routing & Gantt Timeline</h2>
+
+            <!-- Operations Table -->
+            <div class="operations-wrapper">
+                <h3>Operations for Current Order</h3>
+                <table class="operations-table" id="operations-table">
+                    <thead>
+                        <tr>
+                            <th>Op#</th>
+                            <th>Description</th>
+                            <th>Work Center</th>
+                            <th>Std Time</th>
+                            <th>Scheduled Start</th>
+                            <th>Scheduled End</th>
+                        </tr>
+                    </thead>
+                    <tbody id="operations-table-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SAP PPDS Style Schedule Board -->
+            <div class="schedule-wrapper">
+                <h3>Production Schedule Board (PPDS View)</h3>
+                <div id="schedule-board" class="schedule-board">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="schedule-legend">
+                    <div class="legend-item">
+                        <div class="legend-color current-order"></div>
+                        <span>Current Order Operations</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color other-order" style="opacity: 0.5"></div>
+                        <span>Other Orders (Capacity Blocked)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Bar -->
+    <section class="action-bar">
+        <div class="container">
+            <div class="action-buttons">
+                <button id="confirm-btn" class="btn-primary btn-large">
+                    Confirm & Update SAP Schedule
+                </button>
+                <button id="recalculate-btn" class="btn-secondary">
+                    Recalculate
+                </button>
+                <button id="adjust-btn" class="btn-secondary">
+                    Adjust Constraints
+                </button>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot status-ready"></span>
+                    Ready
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        const ORDER_ID = '{{ order.order_id }}';
+    </script>
+    <script src="/static/js/page2.js?v=4"></script>
+</body>
+
+</html>

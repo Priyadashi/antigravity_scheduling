@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Activewear - Dehradun Plant | Production Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">C</div>
+                    <div class="header-text">
+                        <h1>Campus Activewear - Dehradun Plant</h1>
+                        <p class="subtitle">Assembly Plant - Upper + Sole Manufacturing</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="sap-badge">
+                        <span class="sap-icon">SAP</span>
+                        Integrated with S/4HANA
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KPI Dashboard -->
+    <section class="kpi-section">
+        <div class="container">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Orders</div>
+                    <div class="kpi-value" id="kpi-total-orders">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Quantity</div>
+                    <div class="kpi-value" id="kpi-total-quantity">--</div>
+                    <div class="kpi-unit">pairs</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Current OTIF</div>
+                    <div class="kpi-value" id="kpi-current-otif">--</div>
+                    <div class="kpi-sublabel">Pre-Optimization</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Capacity Utilization</div>
+                    <div class="kpi-value" id="kpi-capacity-util">--</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar">
+        <div class="container">
+            <div class="filter-controls">
+                <select id="month-filter" class="filter-select">
+                    <option value="">All Months</option>
+                    <option value="2024-11">November 2024</option>
+                    <option value="2024-12" selected>December 2024</option>
+                    <option value="2025-01">January 2025</option>
+                </select>
+
+                <div class="status-pills">
+                    <button class="status-pill active" data-status="">All</button>
+                    <button class="status-pill" data-status="Planned">Planned</button>
+                    <button class="status-pill" data-status="Released">Released</button>
+                    <button class="status-pill" data-status="Confirmed">Confirmed</button>
+                </div>
+
+                <input type="text" id="search-input" class="search-input" placeholder="Search orders...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-section">
+        <div class="container">
+            <!-- Orders Table (Full Width) -->
+            <div class="orders-panel-full">
+                <div class="panel-header">
+                    <h3>Production Orders</h3>
+                    <button id="select-all-btn" class="btn-link">Select All</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="orders-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="header-checkbox"></th>
+                                <th>Order #</th>
+                                <th>Finished Good</th>
+                                <th>Size/Color</th>
+                                <th>Delivery Date</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Scheduled Start</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Optimization Panel (BELOW TABLE) -->
+            <div class="optimization-panel-below">
+                <h3>Optimization Settings</h3>
+
+                <div class="optimization-grid">
+                    <div class="objective-cards-horizontal">
+                        <label class="objective-card selected">
+                            <input type="radio" name="objective" value="cost" checked>
+                            <div class="objective-title">Least Cost</div>
+                            <div class="objective-desc">Minimize production overhead</div>
+                        </label>
+
+                        <label class="objective-card">
+                            <input type="radio" name="objective" value="capacity">
+                            <div class="objective-title">Maximize Capacity</div>
+                            <div class="objective-desc">Fill production lines to max capacity</div>
+                        </label>
+
+                        <label class="objective-card">
+                            <input type="radio" name="objective" value="otif">
+                            <div class="objective-title">Maximize OTIF</div>
+                            <div class="objective-desc">On-Time In-Full delivery</div>
+                        </label>
+                    </div>
+
+                    <div class="optimization-actions">
+                        <div class="constraints-box-inline">
+                            <div class="constraint-item">
+                                <span>Machines:</span>
+                                <span class="constraint-value">5</span>
+                            </div>
+                            <div class="constraint-item">
+                                <span>Labor:</span>
+                                <span class="constraint-value">120</span>
+                            </div>
+                            <div class="constraint-item">
+                                <span>Ganaur Material:</span>
+                                <span class="constraint-value status-good">In Stock</span>
+                            </div>
+                        </div>
+
+                        <button id="optimize-btn" class="btn-primary btn-large">
+                            Generate Optimized Schedule
+                        </button>
+
+                        <div class="optimizer-info">Using Google OR-Tools CP-SAT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/js/page1.js?v=3"></script>
+</body>
+
+</html>
